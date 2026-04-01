@@ -1,0 +1,35 @@
+---
+alwaysApply: true
+---
+
+
+TECH STACK:
+- Next.js 16, React 19, TypeScript
+- Tailwind CSS v4 (tokens in globals.css @theme)
+- Framer Motion v12
+- Zustand v5 (state management)
+- TanStack Query v5 + axios (data fetching)
+- lucide-react (icons)
+- clsx + tailwind-merge via cn() in lib/utils.ts
+
+STRICT RULES (never break these):
+- NEVER use useState for global state — always use Zustand stores
+- NEVER use fetch() directly — use axios instance from lib/axios.ts
+- NEVER use useEffect for data fetching — use TanStack Query
+- NEVER use inline styles — Tailwind v4 only
+- NEVER hardcode colors — use brand tokens
+- ALWAYS use cn() for conditional classNames
+- ALWAYS use next/image for images
+- ALWAYS "use client" only where hooks/animations exist
+- TypeScript strict — no any
+
+ZUSTAND STORES:
+- Cart → useCartStore (store/cartStore.ts)
+- Wishlist → useWishlistStore (store/wishlistStore.ts)
+
+BRAND TOKENS (globals.css):
+- bg-primary → #05668D
+- bg-secondary → #0E9FA4  
+- bg-accent → #BFD200
+- bg-background → #F8F8F8
+- text-foreground → #1A1A1A
